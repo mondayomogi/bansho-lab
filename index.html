@@ -1,0 +1,524 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人外錬成図鑑</title><style>:root{--ink:#29483d;--paper:#faf8f0;--line:#d8d3bd;--gold:#a78b54}*{box-sizing:border-box}body{margin:0;background:#eaece4;color:var(--ink);font-family:system-ui,'Yu Gothic',sans-serif}header{text-align:center;padding:32px 12px 18px}header small{letter-spacing:.3em;color:#777}h1{font-family:serif;letter-spacing:.12em;margin:8px}main{max-width:1050px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--paper);border:1px solid var(--line);padding:24px;box-shadow:0 4px 20px #243b2d0c}.label{font-size:12px;letter-spacing:.2em;color:#8b7c5c;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 20px}label{display:block;margin:15px 0 6px;font-weight:600;font-size:14px}select,button,textarea{font:inherit;width:100%;border:1px solid #c8cbbd;border-radius:4px;padding:12px;background:white;color:var(--ink)}button{cursor:pointer;background:var(--ink);color:white;border:0;font-weight:700;margin-top:14px}button.secondary{background:#e6e9dd;color:var(--ink)}button:hover{filter:brightness(1.1)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.entry{border-bottom:1px dotted #c8c8b8;padding:9px 0;display:flex;gap:10px;align-items:baseline}.entry strong{min-width:100px;font-size:13px}.entry span{flex:1}.entry button{width:auto;padding:5px 9px;margin:0;font-size:12px;background:#e6e9dd;color:var(--ink)}.entry button.locked{background:#c9b888}textarea{height:170px;resize:vertical;font-size:12px;line-height:1.6;margin-top:12px}.hint{font-size:12px;color:#6b786d;line-height:1.7}.status{min-height:20px;font-size:12px;text-align:center}footer{text-align:center;padding:24px;font-size:12px;color:#7b8176}@media(max-width:700px){main{grid-template-columns:1fr}.panel{padding:18px}header{padding-top:22px}h1{font-size:25px}} .entry{align-items:center;flex-wrap:wrap}.entry strong{min-width:85px}.entry .value{flex:1;text-align:left;background:transparent;border:1px solid var(--line);font-size:14px;min-width:110px}.entry button{min-height:36px}dialog{width:min(580px,96vw);max-height:85dvh;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:20px;overflow:auto}dialog::backdrop{background:#182b25aa}dialog input[type=search]{width:100%;padding:12px;font:inherit}dialog label{display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px;background:white}dialog h3{font-size:14px;color:#8b7c5c}#exception{padding:10px;border:1px solid var(--gold);color:#80602e;font-size:13px;margin-bottom:12px} [hidden]{display:none!important}@media(max-width:700px){dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:14px 14px 0 0}.entry{gap:5px}.entry strong{min-width:70px}.entry button{padding:7px}} /* 図鑑の紙面と標本カード */
+body{background:radial-gradient(ellipse at top,#f7f3e6,#e2e7dc 75%)}
+header{padding-bottom:24px;border-bottom:1px solid #d0c7ae;background:#f9f6eb}
+main{grid-template-columns:minmax(235px,1fr) minmax(0,2.4fr);align-items:start;max-width:1100px;margin-top:16px}
+.panel{min-width:0;border-top:3px solid var(--gold)}
+.label{font-family:serif;font-size:14px;color:#685737}
+#number{float:right;font-variant-numeric:tabular-nums}
+.specimen{margin:0 0 16px;padding:10px;border:1px solid var(--line);background:#f3eedf}
+.plates,.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:150px;padding:10px;text-align:center;background:#faf7ec;border:1px solid #d7cbaa;overflow-wrap:anywhere}
+.plate>span,.plate small,figcaption{font-size:12px}
+.symbols{font-size:clamp(21px,4vw,36px);line-height:1.25}
+.habitat-plate{background:linear-gradient(160deg,var(--habitat-light),var(--habitat-dark));color:#203a31}
+.swatches{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;font-size:12px}
+.swatch{width:18px;height:18px;border:1px solid #564c414d;border-radius:50%}
+figcaption{margin-top:8px;text-align:center;color:#655b46}
+.prompts{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+.prompts h2{font-family:serif;font-size:18px;margin:0}
+.prompts textarea{display:block;margin-top:0}
+.prompts details{margin-top:16px}
+.prompts summary{cursor:pointer;font-size:14px}
+.entry button:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){main{grid-template-columns:1fr;margin-top:4px}}
+@media(max-width:470px){.prompt-grid{grid-template-columns:1fr}}
+.specimen-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--ink);color:var(--paper);padding:9px 12px;margin-bottom:10px;letter-spacing:.12em;font-family:serif}
+.specimen-header #number{float:none}
+.examples{grid-column:1/-1}
+.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.example-grid figure{margin:0;border:1px solid var(--line);background:#f3eedf;min-width:0}
+.example-grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-bottom:1px solid var(--line)}
+.example-grid figcaption{margin:0;padding:12px;text-align:left}
+.example-grid figcaption span{font-size:12px;color:#685737}
+.example-grid figcaption strong{display:block;font:700 20px/1.5 serif;color:var(--ink)}
+.example-grid figcaption p{margin:4px 0 0;line-height:1.5}
+@media(max-width:600px){.example-grid{grid-template-columns:1fr}}
+
+.institute{font:700 15px serif;letter-spacing:.24em;color:var(--ink)}
+header{border-bottom:3px double var(--line)}
+.modes{margin:0 0 20px;padding:7px 10px 10px;border:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px}
+.modes legend{font-size:13px;padding:0 5px}.modes label{display:flex;align-items:center;gap:5px;margin:0;padding:7px 3px;cursor:pointer}.modes input{accent-color:var(--ink)}
+.wide{grid-column:1/-1}.wide a{color:var(--ink);font-weight:bold}.wide input[type=url]{width:100%;font:inherit;padding:10px;border:1px solid var(--line)}
+.criteria{padding:12px;margin-bottom:16px;background:#f1e3c4;border:1px solid var(--line)}.criteria h2,.criteria p{margin:0 0 6px;font-size:14px}.criteria ul{margin:0;padding-left:20px;font-size:13px}
+#profile{min-height:240px}.archive ul{padding:0;margin:0;list-style:none}.archive li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.archive li button{width:auto;margin:0;flex:none}
+body[data-mode=elder]{--ink:#493725;--paper:#f8edd5;--line:#c8ac7e;--gold:#98703e;background:repeating-linear-gradient(0deg,#b0925c20 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,#b0925c20 0 1px,transparent 1px 28px),radial-gradient(ellipse at top,#f4e7c7,#d9c095 88%)}
+body[data-mode=elder] header{background:#efe0bb}body[data-mode=elder] .specimen,body[data-mode=elder] .example-grid figure{background:#eddfbd}body[data-mode=elder] .plate:not(.habitat-plate){background:#faf0d6}body[data-mode=elder] button.secondary,body[data-mode=elder] .entry button:not(.value){background:#e9d7af}body[data-mode=elder] .entry button.locked{background:#cfb37b}
+
+header{position:relative;background:radial-gradient(circle at top,#eee5ca,#f9f6eb 65%)}
+.seal{display:grid;place-items:center;margin:0 auto 12px;width:62px;aspect-ratio:1;border:4px double #9d824e;border-radius:50%;background:#29483d;color:#e9d6a3;font:34px Georgia,serif;outline:1px solid #8e7547;outline-offset:3px}
+.panel{box-shadow:inset 0 0 0 3px #a78b5415,0 4px 20px #243b2d0c}.label{border-bottom-style:double}
+#exception{background:#f8e9e3;color:#7b2e25;border:1px solid #b6786d;display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#exception strong{display:inline-block;border:3px double #9a4236;padding:2px 7px;letter-spacing:.1em;transform:rotate(-3deg)}
+#project{border-left:4px solid var(--gold);background:#f7ecd1}#project h2{font-family:serif;margin-top:0}
+#projectLink{display:inline-block;padding:9px 13px;background:var(--ink);color:var(--paper);border-radius:3px}footer a{color:var(--ink)}
+.archive-actions,.card-actions{display:flex;flex-wrap:wrap;gap:8px}.archive-actions button,.card-actions button{width:auto;margin:0}
+.archive ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.archive li{display:block;border:1px solid var(--line);border-left:4px solid var(--gold);background:#f4efdf;padding:12px;min-width:0;overflow-wrap:anywhere}
+.archive li h3{margin:4px 0;font:700 19px serif}.archive li small{display:block}.archive li p{margin:6px 0;white-space:pre-wrap;font-size:13px}.card-actions button{padding:7px 9px;font-size:13px}.card-actions button[aria-pressed=true]{background:#dfcc92}
+#metadataDialog label{display:block;background:transparent;padding-left:0}#metadataDialog input{width:100%;padding:9px;font:inherit;border:1px solid var(--line)}#metadataDialog textarea{margin:0;height:110px}
+body[data-mode=elder] .archive li{background:#f2e3c0}
+.seal{position:relative}.seal::before{content:"";position:absolute;inset:-10px;border:1px dashed #9d824e;border-radius:50%;pointer-events:none}.seal::after{content:"";position:absolute;inset:4px;border:1px solid #d8c08480;border-radius:50%;pointer-events:none}
+
+/* 研究所の装丁。装飾は操作領域から独立させる。 */
+:root{--brass:#a58746;--brass-light:#ead8a1;--archive-paper:#f5edd7}
+body{background:radial-gradient(ellipse at 30% 0,#faf1d5,#e7e6d6 61%,#d8dfd2);isolation:isolate}
+.watermark{position:fixed;right:-145px;bottom:-200px;width:min(750px,95vw);color:#557252;opacity:.14;z-index:-1;pointer-events:none}
+.watermark svg{display:block;width:100%;stroke-width:.65}
+.masthead{position:relative;isolation:isolate;overflow:hidden;padding:32px 14px 30px;color:#fbf1d0;background:radial-gradient(ellipse at 50% 5%,#385d4a,#173b30 65%,#102d24);border-bottom:5px double #bda365}
+.masthead::before{content:"";position:absolute;inset:8px;border:1px solid #d6b87275;pointer-events:none;z-index:-1}
+.masthead::after{content:"";position:absolute;inset:13px;border:1px solid #d6b87245;pointer-events:none;z-index:-1}
+.masthead .institute,.masthead .hint{color:#e9d7a2}
+.masthead h1{font-size:clamp(29px,5.4vw,54px);line-height:1.15;margin:10px 0;letter-spacing:.13em}
+.mast-seal{margin:0 auto 12px;width:112px;color:#ebcf87}
+.institute-crest{display:block;width:100%;filter:drop-shadow(0 0 10px #fae0a156);stroke-width:1.1}
+.mast-art{position:absolute;width:clamp(145px,27vw,355px);height:auto;top:50%;transform:translateY(-50%);color:#dbc78b;opacity:.78;stroke-width:1.05;pointer-events:none;z-index:-1}
+.mast-left{right:calc(50% + clamp(158px,18vw,245px))}
+.mast-right{left:calc(50% + clamp(158px,18vw,245px))}
+.elder-art,.ritual-rose{display:none}
+main>.panel{position:relative;border:1px solid #aa9462;margin:3px 0;box-shadow:inset 0 0 0 4px #aa946229,0 6px 18px #243b2d1e}
+main>.panel::before{content:"";position:absolute;inset:5px;pointer-events:none;z-index:1;background:
+  linear-gradient(var(--brass),var(--brass)) top left/19px 2px no-repeat,linear-gradient(var(--brass),var(--brass)) top left/2px 19px no-repeat,
+  linear-gradient(var(--brass),var(--brass)) top right/19px 2px no-repeat,linear-gradient(var(--brass),var(--brass)) top right/2px 19px no-repeat,
+  linear-gradient(var(--brass),var(--brass)) bottom left/19px 2px no-repeat,linear-gradient(var(--brass),var(--brass)) bottom left/2px 19px no-repeat,
+  linear-gradient(var(--brass),var(--brass)) bottom right/19px 2px no-repeat,linear-gradient(var(--brass),var(--brass)) bottom right/2px 19px no-repeat}
+.heading-icon{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.22em;margin-right:.42em;color:#806730;stroke-width:1.4}
+.label{font-weight:700;border-bottom:3px double #b9a578}
+#generate{display:flex;align-items:center;justify-content:center;gap:.65em;min-height:52px;color:#fff5d7;background:radial-gradient(ellipse at center,#426451,#173b30);border:1px solid #b39857;box-shadow:inset 0 0 0 3px #c7ab6345,0 0 13px #b4985155;transition:box-shadow .2s}
+#generate .heading-icon{margin:0;color:#ebd495}
+#generate:hover,#generate:focus-visible{box-shadow:inset 0 0 0 3px #e0c77590,0 0 20px #b89a54aa}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #8a5c23;outline-offset:3px}
+.specimen{border:3px double #ad945d;padding:9px}
+.archive li{position:relative;border:1px solid #ad945d;border-left:1px solid #ad945d;border-top:7px solid #365748;background:repeating-linear-gradient(0deg,transparent 0 23px,#9c845315 23px 24px),var(--archive-paper);box-shadow:inset 0 0 0 3px #a48d572c,0 4px 8px #392c1b17;padding:13px}
+.archive li small{letter-spacing:.045em;color:#544222;border-bottom:1px solid #bda87a;padding-bottom:6px}
+.card-actions{margin-top:10px}
+.card-actions button{min-height:36px}
+.ritual{position:absolute;top:15px;right:16px;width:min(190px,40%);aspect-ratio:1;z-index:3;pointer-events:none;color:#936b1b;filter:drop-shadow(0 0 9px #f4d581)}
+.ritual svg{position:absolute;width:100%;height:100%;stroke-width:1.25}
+body[data-mode=elder] .masthead{background:radial-gradient(ellipse at center,#59452b,#342519);border-color:#a88242}
+body[data-mode=elder] .lab-art,body[data-mode=elder] .ritual-sigil{display:none}
+body[data-mode=elder] .elder-art,body[data-mode=elder] .ritual-rose,body[data-mode=elder] .watermark .ritual-sigil{display:block}
+body[data-mode=elder] .mast-seal{border-radius:46% 52% 47% 49%;background:radial-gradient(circle at 35% 32%,#a0523c,#703726 70%);box-shadow:0 2px 5px #241909b0,inset 0 0 0 4px #b57150}
+body[data-mode=elder] .watermark{color:#925b32}
+body[data-mode=elder] #generate{background:radial-gradient(ellipse at center,#855741,#513225)}
+body[data-mode=elder] .archive li{border-top-color:#8c4935}
+@media(max-width:700px){.mast-art{width:clamp(115px,25vw,175px);opacity:.49;top:37%}.mast-left{right:auto;left:-16px}.mast-right{left:auto;right:-16px}.mast-seal{width:86px}.masthead{padding:27px 14px 24px}.masthead h1{letter-spacing:.08em}.card-actions button{min-height:44px}.watermark{right:-80px;bottom:-85px}}
+@media(max-width:375px){.mast-art{opacity:.3;width:105px}}
+@media(prefers-reduced-motion:reduce){#generate{transition:none}}
+</style></head><body><div class="watermark" aria-hidden="true"><svg class="ritual-sigil" viewBox="0 0 200 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="85" stroke-dasharray="1 4"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="43"/><path d="m100 24 66 114H34zm0 152L34 62h132zM100 7v186M7 100h186"/><path d="m100 76 24 24-24 24-24-24z"/></svg></div><header class="masthead"><svg class="mast-art mast-left lab-art" viewBox="0 0 270 190" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="135" cy="97" rx="114" ry="80" stroke-dasharray="2 7"/><circle cx="135" cy="97" r="65" opacity=".35"/><path d="M25 159h215M25 163h215M30 47h25m-12-12v25m182 4h20m-10-10v20"/><path d="M94 150c8-28 17-58 46-104m-33 65c-21-2-31-13-33-30 21 4 34 15 33 30zm10-23c-14-5-21-18-19-35 15 8 24 21 19 35zm11-19c-6-10-6-22 7-36 5 15 3 27-7 36zm-16 33c8-17 25-24 41-20-8 15-22 23-41 20zm11-22c11-18 28-22 43-15-13 13-28 18-43 15zm-23 46c-16-2-32-8-40-26 20 0 35 11 40 26z"/><path d="m153 148 6-30 16-15 16 16 4 30m-36-31 15 9 17-8m-17 8 1 22m20 0 5-21 12-10 11 10 5 21m-28-21 13 7 10-7m-10 7v14"/><path d="m53 130 3 5 5 3-5 3-3 5-3-5-5-3 5-3z"/></svg><svg class="mast-art mast-right lab-art" viewBox="0 0 270 190" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="135" cy="96" rx="114" ry="80" stroke-dasharray="2 7"/><circle cx="135" cy="96" r="65" opacity=".35"/><path d="M29 157h212m-211 5h211M38 48h20m-10-10v20m170 38h18m-9-9v18"/><path d="M110 45h39m-35 0v40l-29 46c-4 7 0 15 8 15h72c8 0 12-8 8-15l-29-46V45M96 117c12-9 25 11 42 3 8-4 15-6 25-3m-59 16h.1m20-5h.1m25 4h.1m-15-29h.1m-14-7h.1"/><path d="M190 61h25m-21 0v75a8 8 0 0 0 16 0V61m-16 49h16m-7-36h7m-7 11h7m-7 11h7M55 98h18m-15 0v43a6 6 0 0 0 12 0V98m-12 25h12"/><path d="m161 62 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg><svg class="mast-art mast-left elder-art" viewBox="0 0 255 180" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m23 45 65-18 72 19 72-20v112l-72 20-72-19-65 18zM88 27v112m72-93v112"/><path d="M40 75c28-20 32 21 55 12s38-28 61-12 36 19 56 2M42 122c58 9 70-52 105-12s62-25 69 8" stroke-dasharray="3 6"/><path d="m52 66 14-18 15 19m29 65 13-19 13 19m48-68 11-15 13 15M177 134l11-15 13 15"/></svg><svg class="mast-art mast-right elder-art" viewBox="0 0 255 180" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="90" r="69"/><circle cx="128" cy="90" r="60" stroke-dasharray="1 5"/><circle cx="128" cy="90" r="45"/><path d="m128 19 10 56 49-31-34 36 46 10-46 10 34 36-49-31-10 56-10-56-49 31 34-36-46-10 46-10-34-36 49 31z"/><path d="m128 19 10 71-10 71-10-71zM57 90l71-10 71 10-71 10z"/><circle cx="128" cy="90" r="5"/></svg><div class="mast-seal"><svg class="institute-crest" viewBox="0 0 120 120" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="44" stroke-dasharray="1 5"/><path d="M60 11v8m0 82v8M11 60h8m82 0h8M28 28l6 6m52 52 6 6m0-64-6 6M34 86l-6 6"/><path d="M60 29 87 45v31L60 92 33 76V45Z"/><path d="M48 44h24m-19 0v19L43 79q-2 4 4 4h26q6 0 4-4L67 63V44m-19 29h24"/><path d="M60 68V53m0 13c-1-6-7-8-11-8 0 4 4 8 11 8Zm0-4c1-6 7-8 11-8 0 4-4 8-11 8Z"/><path d="m60 32 3 5-3 5-3-5zM27 60h3m60 0h3"/></svg></div><small class="institute">万象形態研究所</small><h1>人外錬成図鑑</h1><div class="hint">未知の姿を、ひとつずつ。</div></header><main><section class="panel"><p class="label"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-5.5 8.3A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.7L14 10V3M7 15h10m-7 3h.01m4-1h.01"/></svg>01 / 錬成条件</p><fieldset class="modes"><legend>錬成モード</legend><label><input type="radio" name="mode" value="normal" checked> 通常錬成</label><label><input type="radio" name="mode" value="elder"> 古き主候補錬成</label></fieldset><label for="level">人外度</label><select id="level"><option value="all">完全ランダム</option><option value="1">Lv.1 亜人</option><option value="2">Lv.2 獣人</option><option value="3">Lv.3 異形</option><option value="4">Lv.4 完全人外</option><option value="5">Lv.5 超常存在</option></select><label for="mix">モチーフ数</label><select id="mix"><option value="1">1種類</option><option value="2" selected>2種類</option><option value="3">3種類</option></select><label for="habitat">生息環境</label><select id="habitat"><option value="all">ランダム</option><option value="forest">森林</option><option value="sea">海・深海</option><option value="sky">空・高地</option><option value="ruins">遺跡・廃墟</option><option value="other">異空間</option></select><button id="generate"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg>錬成する<svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></svg></button><button id="reset" class="secondary">固定をすべて解除</button><p class="hint">各項目の「固定」を押すと、その要素を残したまま再錬成できます。項目名の横の値をタップすると手動選択できます。🎲は個別再抽選。生態は図鑑情報として表示し、外見に直結するものだけ英語に反映します。</p></section><section class="panel"><p class="label"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v13M7 9h2m-2 4h2m6-4h2m-2 4h2"/></svg>02 / 観察記録</p><div id="exception" hidden><strong>規格外錬成</strong> <span>通常の抽選法則から逸脱した個体</span></div><div class="ritual" id="ritual" aria-hidden="true" hidden><svg class="ritual-sigil" viewBox="0 0 200 200" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="85" stroke-dasharray="1 4"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="43"/><path d="m100 24 66 114H34zm0 152L34 62h132zM100 7v186M7 100h186"/><path d="m100 76 24 24-24 24-24-24z"/></svg><svg class="ritual-rose" viewBox="0 0 255 180" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="128" cy="90" r="69"/><circle cx="128" cy="90" r="60" stroke-dasharray="1 5"/><circle cx="128" cy="90" r="45"/><path d="m128 19 10 56 49-31-34 36 46 10-46 10 34 36-49-31-10 56-10-56-49 31 34-36-46-10 46-10-34-36 49 31z"/><path d="m128 19 10 71-10 71-10-71zM57 90l71-10 71 10-71 10z"/><circle cx="128" cy="90" r="5"/></svg></div><figure class="specimen" aria-labelledby="specimenCaption">
+  <div class="specimen-header"><span>標本記録</span><strong id="number"></strong></div>
+  <div class="plates">
+    <div class="plate"><span>標本の特徴</span><div id="motifIcons" class="symbols" aria-hidden="true"></div><strong id="plateMotifs"></strong><small id="plateShape"></small><div id="swatches" class="swatches"></div></div>
+    <div class="plate habitat-plate" id="habitatPlate"><span>生息地</span><div id="habitatIcon" class="symbols" aria-hidden="true"></div><strong id="plateHabitat"></strong></div>
+  </div>
+  <figcaption id="specimenCaption">モチーフ・配色・生息地の見本</figcaption>
+</figure><section class="criteria" id="eligibility" hidden aria-labelledby="criteriaTitle"><h2 id="criteriaTitle"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 7-2 7-6 3 2-7zM12 2v2m0 16v2M2 12h2m16 0h2"/></svg>古き主候補の参加条件</h2><p id="eligibilityStatus" role="status"></p><ul id="criteriaList"></ul></section><div id="results"></div><section class="prompts" aria-labelledby="promptHeading">
+  <h2 id="promptHeading"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 7 6v9l-7 5-7-5V8zm0 0 3 7v6l-3 7-3-7V9zm-7 6 4 1h6l4-1M5 17l4-2h6l4 2"/></svg>画像生成用 英語プロンプト</h2>
+  <div class="prompt-grid">
+    <div><label for="characterPrompt">キャラクター用</label><textarea id="characterPrompt" spellcheck="false"></textarea><button class="secondary" data-copy="characterPrompt">キャラクター用をコピー</button></div>
+    <div><label for="backgroundPrompt">背景用</label><textarea id="backgroundPrompt" spellcheck="false"></textarea><button class="secondary" data-copy="backgroundPrompt">背景用をコピー</button></div>
+  </div>
+  <details><summary>キャラクターと背景を一緒に生成する</summary>
+    <label for="prompt">キャラクター＋背景</label><textarea id="prompt" spellcheck="false"></textarea><button id="copy" data-copy="prompt">📋 英語プロンプトをコピー</button>
+  </details>
+</section><section id="profileSection" class="prompts" hidden><h2><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6l2 2 2-2h6v14h-6l-2 2-2-2H4zM12 7v13M7 9h2m-2 4h2m6-4h2m-2 4h2"/></svg>キャラクター設定資料</h2><label for="profile">zetaのプロットに使える日本語設定</label><textarea id="profile" spellcheck="false"></textarea><button class="secondary" data-copy="profile">日本語設定をコピー</button></section><button id="saveSpecimen" class="secondary">標本保管庫に保存</button><div id="status" class="status" role="status" aria-live="polite"></div><p class="hint">完全人外では人間向けLoRAや顔・肌を強調するトリガーワードの影響で人型に寄る場合があります。</p></section><section class="panel wide" id="project" hidden><h2><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 7-2 7-6 3 2-7zM12 2v2m0 16v2M2 12h2m16 0h2"/></svg>あなたの発見を、新たな物語へ。</h2><p>錬成した個体を「古き主」として、世界観共有型創作企画『万象の棲み処』に迎え入れてみませんか？</p><p>企画への参加は任意です。錬成結果は自由な創作にご利用いただけます。</p><p><a id="projectLink" href="https://app.notion.com/p/4179af15f728804d8fb9f6bf8b73c16e?source=copy_link" target="_blank" rel="noopener noreferrer">「万象の棲み処」公式企画サイトを開く</a></p></section>
+<section class="panel wide archive" aria-labelledby="archiveTitle"><h2 id="archiveTitle" class="label"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM2 4h20v3H2zm7 7h6v3H9z"/></svg>標本保管庫</h2><p id="archiveStatus" class="hint" role="status"></p><p class="hint">標本と入力内容はこのブラウザ内に保存され、他の利用者には公開されません。</p><div class="archive-actions"><button id="backup" class="secondary">JSONバックアップを保存</button><button id="import" class="secondary">JSONから復元</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><p id="archiveNotice" class="status" role="status"></p><ul id="archiveList"></ul></section><section class="panel examples" aria-labelledby="examplesTitle"><h2 class="label" id="examplesTitle"><svg class="heading-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 7 6v9l-7 5-7-5V8zm0 0 3 7v6l-3 7-3-7V9zm-7 6 4 1h6l4-1M5 17l4-2h6l4 2"/></svg>イラストで見る錬成例</h2><div class="example-grid"><figure><img src="標本イラスト/moss-deer.png" alt="鹿の角と苔をまとった人型の森の旅人" width="1024" height="1024"><figcaption><span>Lv.1 亜人</span><strong>鹿 × 苔</strong><p>枝角と苔をまとった人間型。</p></figcaption></figure>
+<figure><img src="標本イラスト/crystal-deer.png" alt="淡い青の水晶の角と背中の結晶を持つ四足の鹿" width="1024" height="1024"><figcaption><span>Lv.4 完全人外</span><strong>鹿 × 水晶</strong><p>水晶の角と背中の突起を持つ四足の獣。</p></figcaption></figure>
+<figure><img src="標本イラスト/mirror-stardust.png" alt="星屑をまとい、鏡の破片が浮かんで輪を描く存在" width="1024" height="1024"><figcaption><span>Lv.5 超常存在</span><strong>鏡 × 星屑</strong><p>鏡の破片が星屑をまとい、浮かんで輪を描く。</p></figcaption></figure></div></section></main><footer>人外錬成図鑑 — 架空生物のデザインを楽しむための小さな道具<p><a id="footerProject" href="https://app.notion.com/p/4179af15f728804d8fb9f6bf8b73c16e?source=copy_link" target="_blank" rel="noopener noreferrer">世界観共有型創作企画「万象の棲み処」公式サイト</a></p></footer><dialog id="metadataDialog" aria-labelledby="metadataTitle"><form id="metadataForm"><h2 id="metadataTitle">標本情報</h2><label for="specimenName">個体名</label><input id="specimenName" type="text"><label for="specimenNote">観察メモ</label><textarea id="specimenNote" rows="4"></textarea><p id="metadataStatus" class="hint" role="status"></p><button type="submit">保存</button><button id="cancelMetadata" class="secondary" type="button">閉じる</button></form></dialog><dialog id="editor"><h2 id="editTitle"></h2><input id="search" type="search" placeholder="要素を検索"><p class="hint" id="editHint"></p><div id="choices"></div><button id="confirm">選択を確定</button><button id="cancel" class="secondary">閉じる</button></dialog><script>
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)];
+const motifs={animal:[['狼','wolf'],['鹿','deer'],['蛾','moth'],['烏','raven'],['蛇','serpent'],['蜘蛛','spider'],['クラゲ','jellyfish'],['深海魚','deep-sea fish'],['蝙蝠','bat'],['山羊','goat'],['蜥蜴','lizard'],['蛸','octopus']],plant:[['苔','moss'],['茸','mushroom'],['蔦','ivy'],['蓮','lotus'],['樹木','ancient tree']],material:[['水晶','crystal'],['鏡','mirror'],['時計','clockwork'],['陶器','porcelain'],['錆びた鉄','rusted iron'],['硝子','glass']],nature:[['霧','mist'],['炎','flame'],['雷','lightning'],['影','shadow'],['星屑','stardust'],['氷','ice']],concept:[['記憶','memory'],['夢','dream'],['忘却','oblivion'],['時間','time'],['静寂','silence'],['境界','threshold'],['重力','gravity'],['再生','rebirth']]};
+const shapes={1:[['人間型','humanoid body'],['華奢な人間型','slender human-shaped body']],2:[['直立した獣型','anthropomorphic animal body'],['獣脚の二足型','bipedal digitigrade body']],3:[['多腕の人型','humanoid body with four distinct arms, two pairs attached to one torso'],['上半身人型・下半身蛇型','humanoid torso with serpentine lower body'],['非対称の人型','asymmetrical humanoid anatomy']],4:[['四足歩行','quadrupedal non-humanoid creature'],['六脚歩行','six-legged creature'],['長大な蛇型','elongated serpentine creature'],['水棲の流線型','aquatic streamlined creature'],['巨大な翼を持つ獣型','winged non-humanoid beast']],5:[['浮遊する不定形','floating amorphous entity'],['環状に連なる身体','ring-shaped fragmented entity'],['無数の破片の集合体','entity composed of floating fragments'],['巨大な抽象的存在','colossal abstract entity']]};
+const heads={1:[['人間に近い顔','humanlike face'],['角のある人間の顔','humanlike face with horns']],2:[['獣頭','animal head'],['長い吻','elongated muzzle']],3:[['単眼の頭部','single-eyed head'],['頭蓋骨のような頭','skull-like head'],['花の頭部','flower-shaped head']],4:[['獣の頭部','beastlike head'],['目のない頭部','eyeless head'],['複数の頭部','multiple heads']],5:[['顔のない頭部','faceless head'],['頭部を持たない','headless entity'],['浮遊する光輪状の頭部','floating halo-shaped head']]};
+const surfaces=[['柔らかな毛皮','soft fur'],['細かな鱗','fine scales'],['半透明の皮膚','translucent skin'],['樹皮の外皮','bark-like surface'],['光沢のある甲殻','glossy chitin'],['水晶の表皮','crystalline surface'],['黒い煙の身体','body made of dark smoke'],['滑らかな陶器の表面','smooth porcelain surface']];
+const features=[['枝分かれした角','branching antlers'],['発光する紋様','glowing markings'],['長い尾','long tail'],['背中の棘','dorsal spines'],['薄い膜状の翼','translucent membranous wings'],['羽毛状の触角','feathery antennae'],['浮遊する環','floating rings'],['結晶の突起','crystal protrusions'],['体表を漂う小さな光','tiny lights orbiting its body']];
+const palettes=[['深緑と金','deep green and gold'],['白と淡い青','white and pale blue'],['黒と赤銅','black and copper red'],['紫と銀','violet and silver'],['砂色と青緑','sand beige and teal'],['灰と琥珀','ash gray and amber'],['紺と月白','navy and moonlit white']];
+const moods=[['神秘的','mysterious'],['不気味','eerie'],['神聖','sacred'],['優美','elegant'],['威圧的','intimidating'],['儚い','ethereal'],['古代的','ancient']];
+const habitats={forest:[['古い森林','ancient forest'],['菌類の森','fungal forest']],sea:[['深海','deep ocean'],['海底洞窟','underwater cave']],sky:[['雲海','sea of clouds'],['高山','high mountains']],ruins:[['忘れられた遺跡','forgotten ruins'],['廃墟の都市','abandoned city']],other:[['夢の狭間','dreamlike liminal space'],['星のない虚空','starless void']]};
+const ecology=[['暗闇で発光する','bioluminescent in darkness'],['周囲の色に擬態する','camouflages with its surroundings'],['音を糧にする','feeds on sound'],['眠ると石化する','turns to stone while sleeping'],['記憶を糧にする','feeds on memories'],['霧の中でのみ姿を現す','appears only in mist'],['光を蓄えて活動する','stores light as energy'],['体表に小さな生物が共生する','hosts symbiotic organisms on its surface']];
+const levels=['亜人','獣人','異形','完全人外','超常存在'].map((x,i)=>[`Lv.${i+1} ${x}`,['human fantasy character with nonhuman traits','anthropomorphic animal creature','aberrant humanoid creature','fully nonhuman creature','abstract supernatural entity'][i]]);
+const extra={gender:[['成人男性','adult male'],['成人女性','adult female'],['中性的な成人','androgynous adult'],['性別不詳','indeterminate appearance']],build:[['華奢','delicate slender build'],['筋肉質','muscular build'],['長身','tall build'],['小柄','petite build'],['がっしり','stocky build'],['ふくよか','full-bodied build']],hair:[['短髪','short hair'],['長髪','long hair'],['巻き髪','curly hair'],['三つ編み','braided hair'],['髪なし','hairless']],clothes:[['スーツ','tailored suit'],['パーカー','hoodie'],['白衣','lab coat'],['旅装','travel attire'],['騎士鎧','knight armor'],['ローブ','robe'],['ゴシック礼服','gothic formalwear'],['祭服','ceremonial vestments'],['蔦のマント','ivy cloak']]};
+const none=['指定なし',''];const fields=[['level','人外度'],['motif','モチーフ'],['shape','身体構造'],['gender','性別・外見'],['build','体格'],['hair','髪型'],['clothes','衣装'],['head','頭部'],['surface','外皮'],['feature','特殊部位'],['palette','配色'],['mood','雰囲気'],['habitat','生息環境'],['ecology','生態']];
+const group=(name,items)=>({[name]:items});const lg=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[levels[k-1][0],v]));
+const groups={level:group('人外度',levels),motif:{'動物系・陸上':motifs.animal.filter(x=>!['クラゲ','深海魚','蛸'].includes(x[0])),'動物系・水棲':motifs.animal.filter(x=>['クラゲ','深海魚','蛸'].includes(x[0])),'植物系':motifs.plant.filter(x=>x[0]!=='茸'),'菌類':motifs.plant.filter(x=>x[0]==='茸'),'無機物':motifs.material,'自然現象':motifs.nature,'概念存在':motifs.concept},shape:lg(shapes),head:lg(heads),surface:{'生物':surfaces.slice(0,3).concat(surfaces.slice(4,5)),'植物・鉱物・現象':surfaces.filter((_,i)=>[3,5,6,7].includes(i))},feature:{'身体器官':features.filter((_,i)=>[0,2,3,4,5].includes(i)),'特殊現象':features.filter((_,i)=>[1,6,7,8].includes(i))},palette:group('配色',palettes),mood:group('雰囲気',moods),habitat:Object.fromEntries(Object.entries(habitats).map(([k,v],i)=>[['森林','海洋','高地','遺跡','異空間'][i],v])),ecology:group('生態',ecology),...Object.fromEntries(Object.entries(extra).map(([k,v])=>[k,group('選択肢',[none,...v])]))};groups.clothes={'指定なし':[none],'現代':extra.clothes.slice(0,3),'ファンタジー':extra.clothes.slice(3,6),'装飾・儀礼':extra.clothes.slice(6)};
+let locked={},record={},count=0,chosen=[],editing='',draft=[];const lvNow=()=>levels.findIndex(x=>x[0]===record.level?.[0])+1;const all=k=>Object.values(groups[k]).flat();const pool=(k,lv)=>{if(k==='level')return levels;if(k==='shape')return shapes[lv];if(k==='head')return heads[lv];if(k==='motif')return [...motifs.animal,...motifs.plant,...(lv>=3?[...motifs.material,...motifs.nature]:[]),...(lv===5?motifs.concept:[])];if(k==='surface'&&lv===1)return surfaces.slice(0,3);if(k==='feature'&&lv===1)return features.filter((_,i)=>[0,1,2,3,4,5].includes(i));if(extra[k])return lv<=2||(lv===3&&k!=='hair')?extra[k]:[none];return all(k)};
+function setMotif(a){chosen=a;record.motif=[a.map(x=>x[0]).join(' × '),a.map(x=>x[1]).join(' and ')+' inspired features']}
+function roll(k,lv){if(k==='motif'){let a=[...pool(k,lv)],out=[];for(let i=0;i<Number($('mix').value)&&a.length;i++)out.push(a.splice(Math.floor(Math.random()*a.length),1)[0]);setMotif(out)}else if(k==='habitat'&&$('habitat').value!=='all')record[k]=pick(habitats[$('habitat').value]);else record[k]=pick(pool(k,lv))}
+function updateNumber(){$('number').textContent=`#${String(count).padStart(3,'0')}`;}
+function generate(){if(mode==='elder')return generateElder();if(!locked.level||!record.level)record.level=$('level').value==='all'?pick(levels):levels[Number($('level').value)-1];let lv=lvNow();for(const [k] of fields)if(k!=='level'&&(!locked[k]||!record[k]))roll(k,lv);count++;updateNumber();render()}
+const equal=(a,b)=>a[0]===b[0];function render(){$('results').innerHTML='';let lv=lvNow();$('exception').hidden=!fields.some(([k])=>k==='motif'?chosen.some(x=>!pool(k,lv).some(y=>equal(x,y))):k!=='level'&&record[k]&&record[k]!==none&&!pool(k,lv).some(y=>equal(record[k],y)));for(const [k,title] of activeFields()){let line=document.createElement('div');line.className='entry';let name=document.createElement('strong');name.textContent=title;let value=document.createElement('button');value.className='value';value.textContent=record[k][0]+' ✎';value.onclick=()=>openEdit(k,title);let lock=document.createElement('button');lock.textContent=locked[k]?'🔒':'🔓';lock.title=title+'の固定';lock.setAttribute('aria-pressed',!!locked[k]);lock.className=locked[k]?'locked':'';lock.onclick=()=>{locked[k]=!locked[k];render()};let dice=document.createElement('button');dice.textContent='🎲';dice.title=title+'だけ再抽選';dice.disabled=!!locked[k];dice.onclick=()=>reroll(k);line.append(name,value,lock,dice);$('results').append(line)}renderSpecimen();renderPrompts();renderElder()}
+// 図鑑カード用の記号と色。候補の表示順に合わせています。
+const motifSymbols = {animal:['🐺','🦌','🦋','🐦‍⬛','🐍','🕷️','🪼','🐟','🦇','🐐','🦎','🐙'],plant:['🌿','🍄','🌿','🪷','🌳'],material:['💎','🪞','⚙️','🏺','🔩','◇'],nature:['🌫️','🔥','⚡','◐','✨','❄️'],concept:['✦','☾','◌','⌛','○','◫','◎','↻']};
+const motifIcons = new Map(Object.entries(motifs).flatMap(([group, items]) =>
+  items.map(([name], index) => [name, motifSymbols[group][index]])
+));
+const habitatStyles = {
+  forest:['🌲','#f0efd5','#b8cba4'],
+  sea:['🌊','#e3f3f3','#a5c6d4'],
+  sky:['☁️','#f5f2e7','#bfd6e4'],
+  ruins:['🏛️','#faf1d9','#cfbda2'],
+  other:['✧','#f0e9f4','#c2b8d6']
+};
+const paletteColors = [
+  ['#245143','#c6a052'],['#fffef8','#b9dbef'],['#282626','#b2664c'],
+  ['#75598d','#c4c9cf'],['#d6bc91','#37857d'],['#858784','#d19b36'],
+  ['#28375e','#eeeadd']
+];
+function renderSpecimen(){
+  $('motifIcons').textContent = chosen.map(([name]) => motifIcons.get(name) || '✧').join(' ');
+  $('plateMotifs').textContent = record.motif[0];
+  $('plateShape').textContent = record.shape[0];
+  $('plateHabitat').textContent = record.habitat[0];
+  const [habitat] = Object.entries(habitats).find(([, items]) => items.includes(record.habitat));
+  const [icon, light, dark] = habitatStyles[habitat];
+  $('habitatIcon').textContent = icon;
+  $('habitatPlate').style.setProperty('--habitat-light', light);
+  $('habitatPlate').style.setProperty('--habitat-dark', dark);
+  const swatches = $('swatches');
+  swatches.textContent = record.palette[0];
+  for(const color of paletteColors[palettes.indexOf(record.palette)]){
+    const sample = document.createElement('span');
+    sample.className = 'swatch';
+    sample.style.backgroundColor = color;
+    sample.setAttribute('aria-hidden','true');
+    swatches.prepend(sample);
+  }
+}
+function renderPrompts(){
+  const order = ['level','shape','gender','build','head','motif','surface','feature','hair','clothes','palette','mood'];
+  const traits = order.map(key => record[key][1]);
+  const visualEcology = ['暗闇で発光する','周囲の色に擬態する','体表に小さな生物が共生する'];
+  const ecologyText = visualEcology.includes(record.ecology[0]) ? record.ecology[1] : '';
+  const creature = 'single subject, full body, detailed creature design, coherent anatomy';
+  writePrompt('characterPrompt', [...traits, ecologyText, creature, 'isolated on a plain neutral background'].filter(Boolean).join(', '));
+  writePrompt('backgroundPrompt', [record.habitat[1], record.mood[1] + ' atmosphere', 'detailed environmental scene, without characters or creatures'].join(', '));
+  writePrompt('prompt', [...traits, record.habitat[1], ecologyText, creature].filter(Boolean).join(', '));
+  $('status').textContent = '';
+}
+async function copyPrompt(id){
+  const field = $(id);
+  try{
+    await navigator.clipboard.writeText(field.value);
+    $('status').textContent = field.labels[0].textContent + 'をコピーしました。';
+  }catch{
+    field.focus();
+    field.select();
+    $('status').textContent = '文章を選択しました。手動でコピーしてください。';
+  }
+}
+function openEdit(k,title){editing=k;draft=k==='motif'?[...chosen]:[record[k]];$('editTitle').textContent=title+'を選択';$('editHint').textContent=k==='motif'?'最大3種類。レベル制限なし。':'レベル制限なし。選択後は自動固定されます。';$('search').value='';showChoices();$('editor').showModal()}
+function showChoices(){let q=$('search').value.toLowerCase();$('choices').replaceChildren();for(const [g,items] of Object.entries(groups[editing])){let matches=items.filter(x=>x.filter(part=>typeof part==='string').join(' ').toLowerCase().includes(q)||g.includes(q));if(!matches.length)continue;let h=document.createElement('h3');h.textContent=g;$('choices').append(h);for(const x of matches){let l=document.createElement('label'),i=document.createElement('input');i.type=editing==='motif'?'checkbox':'radio';i.name='choice';i.checked=draft.some(y=>equal(x,y));i.onchange=()=>{if(editing==='motif'){if(i.checked&&draft.length>=3){i.checked=false;return}draft=i.checked?[...draft,x]:draft.filter(y=>!equal(x,y))}else draft=[x]};l.append(i,document.createTextNode(x[0]));$('choices').append(l)}}}
+$('search').oninput=showChoices;$('cancel').onclick=()=>$('editor').close();$('confirm').onclick=()=>{if(!draft.length)return;if(editing==='motif')setMotif(draft);else record[editing]=draft[0];locked[editing]=true;$('editor').close();render()};$('generate').onclick=generate;$('reset').onclick=()=>{locked={};render()};  // 二要素以上を満たす組み合わせを、固定済みの値を含めて探す。
+  const elderOptions = [
+    ['size','身体の大きさ',['人間と同程度','手のひらほど','人間の半分ほど','家屋ほど','山の稜線ほど'],1],
+    ['lifespan','寿命',['人間と同程度','数週間','約三百年','数千年','領域が存続する限り老いない'],1],
+    ['communication','意思疎通の方法',['人間の言葉で話す','身振りと光で伝える','夢に情景を見せる','人間には解読できない音階言語','人間には理解できない光と影の言語','人間には解読できない振動言語'],3],
+    ['territory','領域の特徴',['水脈が地表と地下を巡る','地形が季節ごとに移ろう','中心部に眠りにつく聖域がある','境界に古い石標が並ぶ','気象が周囲と異なる']],
+    ['upkeep','領域の維持方法',['魔力で水や養分を巡らせる','生き物との共生で循環を保つ','境界石の結界を定期的に繕う','季節ごとに領域を巡り異変を取り除く','休眠と覚醒を繰り返して環境を再生する']],
+    ['attitude','人間に対する態度',['遠巻きに観察する','礼を尽くす者には友好的','領域の掟を守る者だけ受け入れる','接触を避ける','自然を損なう者を追い払う']]
+  ];
+  const elderFields = elderOptions.map(([key,label,values,traitStart=Infinity]) => {
+    groups[key] = group(label,values.map((name,index)=>[name,index>=traitStart]));
+    return [key,label];
+  });
+  const traits = [['shape','人型ではない'],['size','人間と異なるサイズ'],['lifespan','人間と異なる寿命'],['communication','人間には理解できない言語を使用する']];
+  const nonhumanShapes = new Set([...shapes[4],...shapes[5]]);
+  const minimum = 2;
+  let mode = 'normal';
+  const drafts = {};
+  const activeFields = () => mode === 'elder' ? [...fields,...elderFields] : fields;
+  const matches = (key,value) => key === 'shape' ? nonhumanShapes.has(value) : value?.[1] === true;
+  const tally = () => traits.filter(([key])=>matches(key,record[key])).length;
+
+  function combinations(level){
+    let options = [{sets:[],total:0}];
+    for (const [key] of traits) {
+      const candidates = locked[key] && record[key] ? [record[key]] : pool(key,level);
+      const buckets = [[],[]];
+      for (const candidate of candidates) buckets[Number(matches(key,candidate))].push(candidate);
+      options = options.flatMap(({sets,total})=>buckets.flatMap((values,index)=>
+        values.length ? [{sets:[...sets,values],total:total+index}] : []));
+    }
+    return options;
+  }
+  function generateElder(){
+    const candidates = locked.level && record.level ? [record.level] :
+      $('level').value === 'all' ? levels : [levels[Number($('level').value)-1]];
+    const options = candidates.map(level=>({level,choices:combinations(levels.indexOf(level)+1)}));
+    const best = Math.max(...options.flatMap(({choices})=>choices.map(choice=>choice.total)));
+    const threshold = Math.min(minimum,best);
+    const {level,choices} = pick(options.filter(({choices})=>choices.some(choice=>choice.total>=threshold)));
+    record.level = level;
+    const {sets} = pick(choices.filter(choice=>choice.total>=threshold));
+    traits.forEach(([key],index)=>{record[key]=pick(sets[index]);});
+    for (const [key] of activeFields()) {
+      if (key!=='level' && !traits.some(([id])=>id===key) && (!locked[key] || !record[key])) roll(key,lvNow());
+    }
+    count++;
+    updateNumber();
+    render();
+  }
+  function reroll(key){
+    if (mode==='elder' && traits.some(([id])=>id===key)) {
+      const candidates = pool(key,lvNow());
+      const other = tally()-Number(matches(key,record[key]));
+      const valid = candidates.filter(value=>other+Number(matches(key,value))>=minimum);
+      record[key]=pick(valid.length ? valid : candidates);
+    } else roll(key,lvNow());
+    render();
+  }
+  function renderElder(){
+    for (const id of ['eligibility','profileSection','project']) $(id).hidden = mode!=='elder';
+    if (mode!=='elder') return;
+    const total=tally();
+    $('eligibilityStatus').textContent = total>=minimum ?
+      '参加条件を満たしています（'+total+' / 4）' : '参加条件外（'+total+' / 4）。4つのうち2つ以上が必要です。';
+    $('criteriaList').replaceChildren(...traits.map(([key,label])=>{
+      const li=document.createElement('li');
+      li.textContent=(matches(key,record[key])?'該当：':'非該当：')+label;
+      return li;
+    }));
+    const labels=Object.fromEntries(activeFields());
+    const lines=keys=>keys.map(key=>labels[key]+'：'+record[key][0]);
+    writePrompt('profile',[
+      '【古き主候補｜'+record.motif[0]+'】','創作企画：万象の棲み処',
+      '', '【外見】', ...lines(['level','motif','shape','size','head','gender','build','hair','clothes','surface','feature','palette','mood']),
+      '', '【生態・寿命】', ...lines(['ecology','lifespan']),
+      '', '【意思疎通と人間との関係】', ...lines(['communication','attitude']),
+      '', '【領域と維持方法】', ...lines(['habitat','territory','upkeep'])
+    ].join('\n'));
+  }
+
+  const selectors=['level','mix','habitat'];
+  const defaults=['all','2','all'];
+  function snapshot(){
+    return {mode,record:{...record},locked:{...locked},chosen:[...chosen],count,settings:selectors.map(id=>$(id).value),texts:readTexts()};
+  }
+  function switchMode(next,saved){
+    drafts[mode]=snapshot();
+    mode=next;
+    document.body.dataset.mode=mode;
+    document.querySelector('[name="mode"][value="'+mode+'"]').checked=true;
+    const state=saved || drafts[mode];
+    record=state ? {...state.record} : {};
+    locked=state ? {...state.locked} : {};
+    chosen=state ? [...state.chosen] : [];
+    count=state?.count ?? 0;
+    selectors.forEach((id,index)=>{$(id).value=(state?.settings || defaults)[index];});
+    generatedTexts = {};
+    if (!state) generate();
+    else {
+      updateNumber(); render();
+      for (const id of promptIds) if (typeof state.texts?.[id] === 'string') $(id).value = state.texts[id];
+    }
+  }
+
+  const promptIds=['characterPrompt','backgroundPrompt','prompt','profile'];
+  let generatedTexts={};
+  function writePrompt(id,text){
+    if (generatedTexts[id]!==text) $(id).value=text;
+    generatedTexts[id]=text;
+  }
+  function readTexts(){
+    return Object.fromEntries(promptIds.filter(id=>id!=='profile'||mode==='elder').map(id=>[id,$(id).value]));
+  }
+
+  const archiveKey='creature-atlas-specimens-v2';
+  const legacyArchiveKey='creature-atlas-specimens-v1';
+  const maxId=Number.MAX_SAFE_INTEGER;
+  const positiveId=id=>Number.isSafeInteger(id)&&id>0&&id<maxId;
+  const modeName=value=>value==='elder'?'古き主候補錬成':'通常錬成';
+  const specimenNumber=id=>'標本 No. '+String(id).padStart(4,'0');
+  const string=value=>typeof value==='string'?value:'';
+
+  // 保存された候補名を現在の候補表に照合し、外部から読み込んだ値を画面用のデータに戻す。
+  function normalizeSpecimen(saved){
+    if (!saved || !['normal','elder'].includes(saved.mode) || !Array.isArray(saved.chosen) || !saved.record) throw Error('標本の形式が異なります。');
+    const find=(key,value)=>all(key).find(option=>option[0]===value?.[0]);
+    const motifs=saved.chosen.map(value=>find('motif',value));
+    if (motifs.length<1||motifs.length>3||motifs.some(value=>!value)||new Set(motifs).size!==motifs.length) throw Error('モチーフを読み取れません。');
+    const keys=(saved.mode==='elder'?[...fields,...elderFields]:fields).map(([key])=>key);
+    const values={motif:[motifs.map(value=>value[0]).join(' × '),motifs.map(value=>value[1]).join(' and ')+' inspired features']};
+    for (const key of keys.filter(key=>key!=='motif')){
+      values[key]=find(key,saved.record[key]);
+      if (!values[key]) throw Error('読み取れない錬成項目があります。');
+    }
+    const settings=selectors.map((id,index)=>{
+      const value=saved.settings?.[index];
+      return [...$(id).options].some(option=>option.value===value)?value:defaults[index];
+    });
+    const timestamp=string(saved.savedAt);
+    return {
+      id:saved.id, mode:saved.mode, chosen:motifs, record:values, settings,
+      count:positiveId(saved.count)?saved.count:1,
+      locked:Object.fromEntries(keys.filter(key=>saved.locked?.[key]===true).map(key=>[key,true])),
+      texts:Object.fromEntries(promptIds.filter(id=>typeof saved.texts?.[id]==='string').map(id=>[id,saved.texts[id]])),
+      name:string(saved.name), note:string(saved.note), favorite:saved.favorite===true,
+      savedAt:timestamp&&Number.isFinite(Date.parse(timestamp))?timestamp:null
+    };
+  }
+  function backupEntries(data){
+    if (Array.isArray(data)) return data; // 研究所版の保存形式
+    if (data?.format==='bansho-specimens'&&data.version===2&&Array.isArray(data.specimens)) return data.specimens;
+    throw Error('対応する標本バックアップを選んでください。');
+  }
+  function allocate(items,used,start){
+    let next=start;
+    const records=items.map(item=>{
+      let id=item.id;
+      if (!positiveId(id)||used.has(id)){
+        while (used.has(next)) next++;
+        if (!positiveId(next)) throw Error('標本番号の上限に達しました。');
+        id=next;
+      }
+      used.add(id);
+      next=Math.max(next,id+1);
+      return {...item,id};
+    });
+    return {records,next};
+  }
+  let archive=[];
+  let nextId=1;
+  let rejectedLegacy=0;
+  try{
+    const stored=JSON.parse(localStorage.getItem(archiveKey) ?? localStorage.getItem(legacyArchiveKey));
+    if (stored!==null){
+      const items=backupEntries(stored).flatMap(entry=>{
+        try{return [normalizeSpecimen(entry)];}
+        catch{rejectedLegacy++;return [];}
+      });
+      const restored=allocate(items,new Set(),positiveId(stored.nextId)?stored.nextId:1);
+      archive=restored.records;
+      nextId=restored.next;
+    }
+  }catch{rejectedLegacy++;}
+  const archiveNotice=text=>{
+    $('archiveNotice').textContent=text;
+    if ($('metadataDialog').open) $('metadataStatus').textContent=text;
+  };
+  function storeArchive(specimens,next=nextId){
+    try{
+      localStorage.setItem(archiveKey,JSON.stringify({format:'bansho-specimens',version:2,nextId:next,specimens}));
+    }catch{
+      archiveNotice('ブラウザに保存できませんでした。保存設定や空き容量をご確認ください。');
+      return false;
+    }
+    archive=specimens;
+    nextId=next;
+    renderArchive();
+    return true;
+  }
+  function cardButton(text,handler){
+    const button=document.createElement('button');
+    button.className='secondary';
+    button.textContent=text;
+    button.onclick=handler;
+    return button;
+  }
+  function renderArchive(){
+    $('archiveStatus').textContent=archive.length?archive.length+'件の標本を保管中':'保存した標本をここから開けます。';
+    $('backup').disabled=!archive.length && nextId===1;
+    $('archiveList').replaceChildren(...archive.map(saved=>{
+      const card=document.createElement('li');
+      const number=document.createElement('small');
+      number.textContent=specimenNumber(saved.id)+' ・ '+modeName(saved.mode);
+      const title=document.createElement('h3');
+      title.textContent=saved.name||saved.record.motif[0];
+      const note=document.createElement('p');
+      note.textContent=saved.note;
+      note.hidden=!saved.note;
+      const details=document.createElement('p');
+      details.textContent=saved.record.motif[0]+' ／ '+(saved.savedAt?new Date(saved.savedAt).toLocaleString('ja-JP'):'保存日時の記録なし');
+      const actions=document.createElement('div');
+      actions.className='card-actions';
+      const favorite=cardButton(saved.favorite?'★ お気に入り':'☆ お気に入り',()=>{
+        if(storeArchive(archive.map(item=>item.id===saved.id?{...item,favorite:!item.favorite}:item))) archiveNotice('お気に入りを更新しました。');
+      });
+      favorite.setAttribute('aria-pressed',String(saved.favorite));
+      actions.append(favorite,cardButton('錬成画面に復元',()=>{
+        switchMode(saved.mode,saved);
+        $('number').scrollIntoView({block:'center'});
+        $('status').textContent=specimenNumber(saved.id)+'を復元しました。';
+      }),cardButton('編集',()=>openMetadata(saved)),cardButton('削除',()=>{
+        if(window.confirm(specimenNumber(saved.id)+'「'+title.textContent+'」を削除しますか？')&&storeArchive(archive.filter(item=>item.id!==saved.id))) archiveNotice('標本を削除しました。');
+      }));
+      card.append(number,title,details,note,actions);
+      return card;
+    }));
+  }
+
+  let editingSpecimen=null;
+  function openMetadata(saved=null){
+    editingSpecimen=saved;
+    $('metadataStatus').textContent='';
+    $('metadataTitle').textContent=saved?'標本情報を編集':'標本保管庫に保存';
+    $('specimenName').value=saved?.name??'';
+    $('specimenNote').value=saved?.note??'';
+    $('metadataDialog').showModal();
+  }
+  $('saveSpecimen').onclick=()=>openMetadata();
+  $('cancelMetadata').onclick=()=>$('metadataDialog').close();
+  $('metadataForm').onsubmit=event=>{
+    event.preventDefault();
+    const metadata={name:$('specimenName').value.trim(),note:$('specimenNote').value};
+    if (editingSpecimen){
+      if(!storeArchive(archive.map(item=>item.id===editingSpecimen.id?{...item,...metadata}:item))) return;
+      archiveNotice('標本情報を更新しました。');
+    }else{
+      if(!positiveId(nextId)){archiveNotice('標本番号の上限に達しました。');return;}
+      const saved={...snapshot(),...metadata,id:nextId,favorite:false,savedAt:new Date().toISOString()};
+      if(!storeArchive([saved,...archive],nextId+1)) return;
+      archiveNotice(specimenNumber(saved.id)+'を保存しました。');
+    }
+    $('metadataDialog').close();
+  };
+  $('backup').onclick=()=>{
+    const file=new Blob([JSON.stringify({format:'bansho-specimens',version:2,nextId,specimens:archive},null,2)],{type:'application/json'});
+    const fileUrl=URL.createObjectURL(file);
+    const anchor=document.createElement('a');
+    anchor.href=fileUrl;
+    anchor.download='万象形態研究所_標本バックアップ.json';
+    anchor.click();
+    setTimeout(()=>URL.revokeObjectURL(fileUrl),1000);
+  };
+  $('import').onclick=()=>$('importFile').click();
+  $('importFile').onchange=async()=>{
+    const file=$('importFile').files[0];
+    $('importFile').value='';
+    if(!file) return;
+    try{
+      const data=JSON.parse(await file.text());
+      const incoming=backupEntries(data).map(normalizeSpecimen);
+      const used=new Set(archive.map(item=>item.id));
+      // 過去に使った番号も再利用せず、バックアップにある次番号も引き継ぐ。
+      const prepared=incoming.map(item=>({...item,id:item.id>=nextId?item.id:undefined}));
+      const result=allocate(prepared,used,nextId);
+      const next=Math.max(result.next,positiveId(data.nextId)?data.nextId:1);
+      if(storeArchive([...result.records,...archive],next)) archiveNotice(result.records.length+'件を追加しました。');
+    }catch(error){
+      archiveNotice('JSONを復元できませんでした。'+error.message);
+    }
+  };
+  for(const radio of document.querySelectorAll('[name="mode"]')) radio.onchange=()=>switchMode(radio.value);
+  renderArchive();
+  if(rejectedLegacy) archiveNotice('一部の保存データを読み取れませんでした。');
+for(const button of document.querySelectorAll('[data-copy]')) button.onclick=()=>copyPrompt(button.dataset.copy);generate();</script><script>
+(() => {
+  const button = document.getElementById('generate');
+  const emblem = document.getElementById('ritual');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let animation;
+  button.addEventListener('click', () => {
+    if (reduceMotion.matches || typeof emblem.animate !== 'function') return;
+    animation?.cancel();
+    emblem.hidden = false;
+    animation = emblem.animate([
+      {opacity:0,transform:'scale(.62) rotate(-28deg)'},
+      {opacity:.9,transform:'scale(.95) rotate(-4deg)',offset:.42},
+      {opacity:0,transform:'scale(1.16) rotate(18deg)'}
+    ], {duration:680,easing:'ease-out'});
+    animation.onfinish = () => { emblem.hidden = true; };
+  });
+  reduceMotion.addEventListener('change', event => {
+    if (event.matches) { animation?.cancel(); emblem.hidden = true; }
+  });
+})();
+</script></body></html>
